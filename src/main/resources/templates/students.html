@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" th:href="@{/students}">Student Registry</a>
+            <a class="console-link" th:href="@{/h2-console}" target="_blank" rel="noopener">H2 console ↗</a>
+        </div>
+    </header>
+    <main class="container">
+        <div class="page-heading">
+            <h1>Student Registration System</h1>
+            <p>Register students and manage their course details.</p>
+        </div>
+        <div role="status" class="alert success" th:if="${success}" th:text="${success}"></div>
+        <div role="alert" class="alert danger" th:if="${error}" th:text="${error}"></div>
+        <section class="panel">
+            <h2>Register a student</h2>
+            <form th:action="@{/students}" th:object="${student}" method="post" novalidate>
+                <div th:replace="~{fragments :: fields}"></div>
+                <button class="button primary" type="submit">Save Student</button>
+            </form>
+        </section>
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Registered students</h2>
+                <span class="count"><strong th:text="${#lists.size(students)}">0</strong> students</span>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Full name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">Course</th>
+                        <th scope="col">Age</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(students)}">
+                        <td colspan="7" class="empty">No students registered yet. Add a student using the form above.</td>
+                    </tr>
+                    <tr th:each="studentRow : ${students}">
+                        <td th:text="${studentRow.id}"></td>
+                        <td class="student-name" th:text="${studentRow.fullName}"></td>
+                        <td th:text="${studentRow.email}"></td>
+                        <td th:text="${studentRow.phone}"></td>
+                        <td th:text="${studentRow.course}"></td>
+                        <td th:text="${studentRow.age}"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="button secondary small" th:href="@{/students/{id}/edit(id=${studentRow.id})}">Edit</a>
+                                <form th:action="@{/students/{id}/delete(id=${studentRow.id})}" method="post"
+                                      onsubmit="return confirm('Delete this student record?');">
+                                    <button type="submit" class="button delete small">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>Full-Stack Software Development · Lab Sheet 04</footer>
+</body>
+</html>

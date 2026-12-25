@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Student</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" th:href="@{/students}">Student Registry</a>
+            <a class="console-link" th:href="@{/students}">All students</a>
+        </div>
+    </header>
+    <main class="container narrow">
+        <a class="back-link" th:href="@{/students}">← Back to student list</a>
+        <div class="page-heading">
+            <h1>Edit student</h1>
+            <p>Student ID: <strong th:text="${student.id}"></strong></p>
+        </div>
+        <section class="panel">
+            <form th:action="@{/students/{id}/update(id=${student.id})}" th:object="${student}" method="post" novalidate>
+                <div th:replace="~{fragments :: fields}"></div>
+                <div class="actions form-actions">
+                    <button type="submit" class="button primary">Update Student</button>
+                    <a class="button secondary" th:href="@{/students}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer>Full-Stack Software Development · Lab Sheet 04</footer>
+</body>
+</html>
